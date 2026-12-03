@@ -13,6 +13,8 @@ import { defineConfig, devices } from '@playwright/test';
  * @see https://playwright.dev/docs/test-configuration
  */
 export default defineConfig({
+  // Fail the run github actions after an hour, so that the reporters still produce a report.
+  globalTimeout: 60 * 60 * 1000, 
   testDir: './tests',
   /* Run tests in files in parallel */
   fullyParallel: true,
