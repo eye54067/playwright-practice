@@ -1,10 +1,10 @@
 import {test, expect} from '@playwright/test'
 import data from '../test-data/user.json'
-const user = data.user
+const valid_user = data.validUsers
 const password = data.password
 
 test.describe('Verify which test user can complete checkout', () => {
-    user.forEach((u) => {
+    valid_user.forEach((u) => {
         test(`Checkout with ${u.username}`, async ({ page }) => {
             const error = page.locator('[data-test="error-button"]')
             await page.goto('https://www.saucedemo.com/');
@@ -12,11 +12,7 @@ test.describe('Verify which test user can complete checkout', () => {
             await page.locator('#user-name').fill(u.username);
             await page.locator('#password').fill(password);
             await page.locator('#login-button').click();
-            await expect(
-                page.locator('[data-test="inventory-list"]')
-                .or(page.locator('[data-test="error-button"]'))
-            ).toBeVisible({ timeout: 15000 });
-            test.skip(await page.locator('[data-test="error-button"]').isVisible(), `User ${u.username} cannot login, skipping checkout flow test`);
+            await expect(page.locator('[data-test="inventory-list"]')).toBeVisible({ timeout: 15000 });
             await page.locator('[data-test="add-to-cart-sauce-labs-backpack"]').click();
             await page.locator('#shopping_cart_container').click();
             await expect(page).toHaveURL(/cart/);
@@ -33,7 +29,7 @@ test.describe('Verify which test user can complete checkout', () => {
     })
 } )
 test.describe('Validate mandatory fields of your information form in checkout', () => {
-    user.forEach((u) => {
+    valid_user.forEach((u) => {
         test(`${u.username}: missing first name`, async ({ page }) => {
             const error = page.locator('[data-test="error-button"]')
             await page.goto('https://www.saucedemo.com/');
@@ -58,7 +54,7 @@ test.describe('Validate mandatory fields of your information form in checkout', 
             await expect(page.getByText('Error: First Name is required')).toBeVisible();
         })
     })
-    user.forEach((u) => {
+    valid_user.forEach((u) => {
         test(`${u.username}: missing last name`, async ({ page }) => {
             const error = page.locator('[data-test="error-button"]')
             await page.goto('https://www.saucedemo.com/');
@@ -83,7 +79,7 @@ test.describe('Validate mandatory fields of your information form in checkout', 
             await expect(page.getByText('Error: Last Name is required')).toBeVisible();
         })
     })
-    user.forEach((u) => {
+    valid_user.forEach((u) => {
         test(`${u.username}: missing postal code`, async ({ page }) => {
             const error = page.locator('[data-test="error-button"]')
             await page.goto('https://www.saucedemo.com/');
@@ -108,7 +104,7 @@ test.describe('Validate mandatory fields of your information form in checkout', 
             await expect(page.getByText('Error: Postal Code is required')).toBeVisible();
         })
     })
-    user.forEach((u) => {
+    valid_user.forEach((u) => {
         test(`${u.username}: missing first name and last name`, async ({ page }) => {
             const error = page.locator('[data-test="error-button"]')
             await page.goto('https://www.saucedemo.com/');
@@ -133,7 +129,7 @@ test.describe('Validate mandatory fields of your information form in checkout', 
             await expect(page.getByText('Error: First Name is required')).toBeVisible();
         })
     })
-    user.forEach((u) => {
+    valid_user.forEach((u) => {
         test(`${u.username}: missing last name and postal code`, async ({ page }) => {
             const error = page.locator('[data-test="error-button"]')
             await page.goto('https://www.saucedemo.com/');
@@ -158,7 +154,7 @@ test.describe('Validate mandatory fields of your information form in checkout', 
             await expect(page.getByText('Error: Last Name is required')).toBeVisible();
         })
     })
-    user.forEach((u) => {
+    valid_user.forEach((u) => {
         test(`${u.username}: missing first name and postal code`, async ({ page }) => {
             const error = page.locator('[data-test="error-button"]')
             await page.goto('https://www.saucedemo.com/');
@@ -183,7 +179,7 @@ test.describe('Validate mandatory fields of your information form in checkout', 
             await expect(page.getByText('Error: First Name is required')).toBeVisible();
         })
     })
-    user.forEach((u) => {
+    valid_user.forEach((u) => {
         test(`${u.username}: missing all mandatoy fields`, async ({ page }) => {
             const error = page.locator('[data-test="error-button"]')
             await page.goto('https://www.saucedemo.com/');

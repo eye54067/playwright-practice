@@ -1,9 +1,11 @@
 import { test , expect} from '@playwright/test';
+
 const data = require('../test-data/user.json')
-const user = data.user
+const valid_user = data.validUsers
 const password = data.password
+
 test.describe('Which test user can login successfully', () => {
-    user.forEach((u) => {
+    valid_user.forEach((u) => {
         test(`Login with ${u.username}`, async ({ page }) => {
             await page.goto('https://www.saucedemo.com/');
             await expect(page.getByText('Swag Labs')).toBeVisible();
